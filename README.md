@@ -8,6 +8,9 @@ ich wartość, spełnione i brakujące warunki oraz możliwe doliczenia.
 
 **Wersja online:** https://pneumolog.pl/jgp/
 
+**Cytowanie:** Minarowski Ł., Maksymowicz-Jaroszuk J. JGP Pulmonologia — kalkulator rozliczeniowy, wersja 1.4 (2026).
+https://doi.org/10.5281/zenodo.25725027
+
 - Działa w przeglądarce, także bez internetu: to jeden plik HTML.
 - Niczego nie wysyła. Nie wpisuj danych pozwalających zidentyfikować pacjenta, nie są potrzebne.
 - Pozwala też podejrzeć stawki z projektu zarządzenia z 16.12.2026, planowanego od 1.01.2027.
