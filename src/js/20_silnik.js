@@ -242,9 +242,6 @@ function utworzSilnik(listaOgolna) {
     const maKrotkie = (tryb === 'hosp' || tryb === 'planowa') && (pts.d1 ?? null) !== null;
     if (!maKrotkie || pobytDni > 2) return { punkty, opisStawki: '' };
     if (pobytDni === null) return { punkty, opisStawki: 'stawka za pobyt ≥ 3 dni — podaj czas pobytu' };
-    if (pobytDni === 0 && (pts.d0 ?? null) === null) {
-      return { punkty: pts.d1, opisStawki: 'stawka za 1 dzień — za 0 dni jest niższa, sprawdź w zał. 1' };
-    }
     return { punkty: pts[`d${pobytDni}`], opisStawki: `stawka za pobyt ${pobytDni}-dniowy` };
   }
 

@@ -50,10 +50,27 @@ test('grupa bez obniżonych stawek zachowuje wartość przy krótkim pobycie', (
   assert.equal(znajdz('D36', { ...zestawDla('D36'), pobytDni: 1 }).punkty, 1386);
 });
 
-test('nieznana stawka za 0 dni: wartość za 1 dzień i zastrzeżenie', () => {
+test('grupa spoza sekcji D ma własną stawkę za 0 dni', () => {
   const k = znajdz('S57', { zasadnicze: grupa('S57').L[Object.keys(grupa('S57').L).find((l) => l.endsWith('|zas'))][0], pobytDni: 0 });
-  assert.equal(k.punkty, 2737);
-  assert.match(k.opisStawki, /niższa/);
+  assert.equal(k.punkty, 2053);
+});
+
+test('każda grupa ze stawką za 1 dzień ma też stawki za 0 i 2 dni', () => {
+  const niepelne = katalog.grupy.filter(({ pts }) => pts.d1 != null && (pts.d0 == null || pts.d2 == null));
+  assert.deepEqual(niepelne.map((g) => g.k), []);
+});
+
+test('zabiegi u dzieci: stawka planowa, jednodniowa i osobodni', () => {
+  const dziecko = { zakres: 'plucDzieci', wiek: 10 };
+  const pzd03 = { ...dziecko, procedury: ['33.22'] };
+  assert.equal(znajdz('PZD03', { ...pzd03, tryb: 'planowa' }).punkty, 2841);
+  assert.equal(znajdz('PZD03', { ...pzd03, tryb: 'jedenDzien', pobytDni: 0 }).punkty, 2625);
+  assert.deepEqual(znajdz('PZD04', { ...dziecko, procedury: ['33.26'], pobytDni: 6 }).dodatek,
+    { dni: 2, stawka: 906, punkty: 1812 });
+});
+
+test('D21 jest dostępna w chorobach płuc specjalistycznych', () => {
+  assert.equal(znajdz('D21', { ...zestawDla('D21'), zakres: 'plucSpec' }).status, 'ok');
 });
 
 test('tryb bez wyceny w zał. 1 nie dostaje stawki hospitalizacji', () => {

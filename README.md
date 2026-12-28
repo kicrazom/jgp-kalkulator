@@ -19,7 +19,16 @@ To narzędzie pomocnicze. O rozliczeniu rozstrzyga pełny tekst zarządzenia i g
 ```bash
 python3 narzedzia/zbuduj.py      # składa dist/index_v<wersja>.html; tylko biblioteka standardowa
 node --test testy/*.test.js      # testy silnika; Node 18 lub nowszy, bez instalowania pakietów
+python3 narzedzia/porownaj_nfz.py ZAL_1A.xlsx ZAL_9.xlsx   # różnice względem plików NFZ; wymaga openpyxl
 ```
+
+## Nowe zarządzenie NFZ
+
+1. Pobierz załączniki z [Bazy Aktów Własnych](https://baw.nfz.gov.pl/) i uruchom `porownaj_nfz.py`.
+   Grupa z kilkoma wierszami ma warianty z różnymi datami obowiązywania: sprawdź, który dotyczy dnia wypisu.
+2. Popraw `dane/katalog.json` (także `wym`, jeśli zmienił się tekst warunku), wersję i datę w `meta`,
+   `CITATION.cff` i `CHANGELOG.md`.
+3. Po scaleniu zmian opublikuj wydanie `vX.Y`. GitHub Actions uruchomi testy i podmieni plik na stronie.
 
 ## Układ
 
@@ -30,7 +39,7 @@ node --test testy/*.test.js      # testy silnika; Node 18 lub nowszy, bez instal
 | `src/js/10_slownik.js` | słowniki i stany prawne |
 | `src/js/20_silnik.js` | ocena warunków i wycena; bez DOM i bez zmiennych globalnych |
 | `src/js/30_stan.js` … `70_doliczenia.js` | ekran, po jednym pliku na obszar |
-| `src/js/90_brama.js` | kod dostępu egzemplarzy imiennych; w wersji autorskiej nieaktywny |
+| `src/js/90_brama.js` | kod dostępu egzemplarzy imiennych; w wersji publicznej nieaktywny |
 | `src/szablon.html`, `src/styl.css` | strona i wygląd |
 
 Pliki JS są łączone w kolejności numerów w nazwach.

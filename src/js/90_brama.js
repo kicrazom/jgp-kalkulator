@@ -3,7 +3,7 @@
    SHA-256 z ciągu "EGZEMPLARZ:KOD", więc kod z jednej kopii nie
    otworzy innej. W pliku nie ma kodu jawnym tekstem — tylko skrót.
    ============================================================== */
-const EGZEMPLARZ = 'AUTORSKI';
+const EGZEMPLARZ = 'PUBLICZNY';
 const SKROT_KODU = '';
 
 /* Stałe SHA-256 wyliczane z pierwiastków liczb pierwszych — bez tablicy w kodzie. */

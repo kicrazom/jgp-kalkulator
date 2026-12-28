@@ -1,0 +1,65 @@
+name: Kalkulator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:   # tylko test połączenia z hostingiem, niczego nie wgrywa
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test testy/*.test.js
+      - run: python3 narzedzia/zbuduj.py --wynik dist/index.html
+      - name: Wersja wydania zgodna z danymi
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(python3 -c "import json; print(json.load(open('dane/katalog.json'))['meta']['wersja'])")"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: strona
+          path: dist/index.html
+
+  hosting:
+    needs: testy
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    concurrency: hosting
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: strona
+      - name: Klucz SSH
+        env:
+          KLUCZ: ${{ secrets.HOSTIDO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$KLUCZ" > ~/.ssh/klucz)
+          echo '[host576872.hostido.net.pl]:64321 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMNLrwgmZoJsdSZ9KwRSHwy6ZQp/JaandIJBAkDSwmnG' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'KONIEC'
+          Host hosting
+            HostName host576872.hostido.net.pl
+            Port 64321
+            User host576872
+            IdentityFile ~/.ssh/klucz
+            IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 20
+          KONIEC
+      # Serwer przyjmuje z tego klucza wyłącznie nową treść jgp/index.html i odsyła jej skrót.
+      - name: Test połączenia (serwer ma odrzucić pusty plik)
+        if: github.event_name == 'workflow_dispatch'
+        run: ssh hosting < /dev/null | tee odpowiedz.txt; grep -q ODRZUCONO odpowiedz.txt
+      - name: Wdrożenie
+        if: github.event_name == 'release'
+        run: |
+          ssh hosting < index.html | tee odpowiedz.txt
+          grep -q "$(sha256sum index.html | cut -d' ' -f1)" odpowiedz.txt

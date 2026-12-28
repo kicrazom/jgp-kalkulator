@@ -247,7 +247,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   border-top:1px solid var(--line)}
 .nota-qr svg{width:96px;height:96px;flex-shrink:0;background:#fff;border-radius:8px;padding:6px}
 .nota-qr div{font-size:12px;color:var(--ink-2);line-height:1.55}
-.nota-qr a{color:var(--accent)}
+.nota-qr a{color:var(--accent);overflow-wrap:anywhere}
 .licencja-stopka{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
 .licencja-stopka code{font:600 10.5px/1 ui-monospace,Menlo,monospace;color:var(--ink-2)}
 

@@ -1,5 +1,24 @@
 # Zmiany
 
+## 1.4 — 28.12.2026
+
+Dane porównane z załącznikami zarządzenia 102/2026/DSOZ: 89 grup, 0 różnic.
+
+### Wyniki, które różnią się od v1.31
+- PZD03, PZD04, PZD04A: dodane stawki hospitalizacji planowej. Wcześniej pokazywana była wyższa stawka
+  zwykłej hospitalizacji.
+- PZD03: dodana stawka leczenia jednego dnia. PZD04 i PZD04A: dodane osobodni ponad ryczałt.
+- 18 grup spoza sekcji D: właściwa stawka za pobyt 0 dni zamiast stawki za 1 dzień.
+- D21 widoczna w zakresie „choroby płuc specjalistyczne”.
+- S56, S60 i Z01 widoczne w chirurgii klatki piersiowej, a kolejne grupy w onkologii klinicznej.
+
+### Dodane
+- `narzedzia/porownaj_nfz.py`: porównanie danych z załącznikami zarządzenia NFZ.
+- Testy przy każdej zmianie i wdrożenie na pneumolog.pl/jgp po publikacji wydania (GitHub Actions).
+
+### Zmienione
+- Repozytorium buduje wersję publiczną, tę samą, która jest na stronie.
+
 ## 1.31 — 25.12.2026
 
 ### Wyniki, które różnią się od v1.3
