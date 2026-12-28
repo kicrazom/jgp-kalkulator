@@ -55,6 +55,9 @@ function idzDo(krok) {
   stan.krok = krok;
   $$('.panel').forEach((p) => p.classList.toggle('on', Number(p.dataset.krok) === krok));
   rysujKroki();
+  // na telefonie kroki się przewijają: aktywny ma być widoczny
+  const pasek = $('#steps'), aktywny = pasek.children[krok];
+  pasek.scrollLeft = aktywny.offsetLeft - (pasek.clientWidth - aktywny.offsetWidth) / 2;
   if (krok === KROK_WYNIK) rysujWynik();
   if (krok === KROK_DOLICZENIA) { przeliczPrzypadek(); rysujDoliczenia(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });

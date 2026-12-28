@@ -63,6 +63,26 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .step[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .step.done{color:var(--ink-2);border-bottom-color:var(--accent);opacity:.85}
 
+/* telefon i mały tablet: przyklejona belka ma zajmować najwyżej 20% ekranu */
+@media (max-width:900px){
+  header{padding-top:6px}
+  .hbar{gap:4px;padding:0 12px}
+  .brand{flex:0 0 100%;min-width:0;font-size:14px;line-height:1.3}
+  .brand,.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand small{font-size:11px}
+  .cena{gap:5px}
+  .cena label{font-size:12px;white-space:nowrap}
+  .cena input{width:62px;padding:3px 6px}
+  .hbar .btn{padding:4px 5px;font-size:13px}
+  .steps{margin-top:4px;padding:0 12px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 auto;min-width:0;padding:5px 8px 6px}
+  .step b{display:none}
+  .card{overflow-x:auto}  /* szeroka tabela przewija się w karcie, nie cała strona */
+}
+/* niski ekran (telefon poziomo): belka przewija się razem ze stroną */
+@media (max-width:950px) and (max-height:600px){header{position:static}}
+
 /* ---------- karty ---------- */
 .panel{display:none;padding-top:26px}
 .panel.on{display:block}
