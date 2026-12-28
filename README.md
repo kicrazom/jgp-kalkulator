@@ -52,7 +52,7 @@ Pliki JS są łączone w kolejności numerów w nazwach.
 ## Autorzy
 
 - dr n. med. Łukasz Minarowski, ORCID [0000-0002-2536-3508](https://orcid.org/0000-0002-2536-3508)
-- Joanna Maksymowicz-Jaroszuk, ORCID [0009-0003-3801-6710](https://orcid.org/0009-0003-3801-6710)
+- dr n. zdr. Joanna Maksymowicz-Jaroszuk, ORCID [0009-0003-3801-6710](https://orcid.org/0009-0003-3801-6710)
 
 Zakład Fizjopatologii Oddychania, Uniwersytet Medyczny w Białymstoku
 
