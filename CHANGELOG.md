@@ -1,5 +1,13 @@
 # Zmiany
 
+## 1.4.1 — 28.12.2026
+
+Stawki i reguły bez zmian względem 1.4.
+
+- Telefon: niższa belka u góry (110 px zamiast 285 px na ekranie 390 × 750), aktywny krok zawsze widoczny,
+  szeroka tabela doliczeń przewija się w karcie.
+- DOI w okienku „O programie”.
+
 ## 1.4 — 28.12.2026
 
 Dane porównane z załącznikami zarządzenia 102/2026/DSOZ: 89 grup, 0 różnic.
