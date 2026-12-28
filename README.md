@@ -1,5 +1,7 @@
 # JGP Pulmonologia — kalkulator rozliczeniowy
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25725026.svg)](https://doi.org/10.5281/zenodo.25725026)
+
 Prosty kalkulator ułatwiający rozliczanie hospitalizacji pacjentów pulmonologicznych zgodnie
 z aktualnym zarządzeniem Prezesa NFZ (46/2026/DSOZ ze zmianami 74/2026/DSOZ i 102/2026/DSOZ).
 
@@ -10,6 +12,8 @@ ich wartość, spełnione i brakujące warunki oraz możliwe doliczenia.
 
 **Cytowanie:** Minarowski Ł., Maksymowicz-Jaroszuk J. JGP Pulmonologia — kalkulator rozliczeniowy, wersja 1.4 (2026).
 https://doi.org/10.5281/zenodo.25725027
+
+DOI wszystkich wersji (prowadzi do najnowszej): https://doi.org/10.5281/zenodo.25725026
 
 - Działa w przeglądarce, także bez internetu: to jeden plik HTML.
 - Niczego nie wysyła. Nie wpisuj danych pozwalających zidentyfikować pacjenta, nie są potrzebne.
