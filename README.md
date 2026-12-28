@@ -1,10 +1,18 @@
 # JGP Pulmonologia — kalkulator rozliczeniowy
 
-Kreator w pięciu krokach: pacjent i umowa, rozpoznania ICD-10, procedury ICD-9, pasujące grupy JGP
-z weryfikacją warunków zał. 9, doliczenia z zał. 2 i 3. Wynikiem budowy jest jeden plik HTML,
-który działa offline, niczego nie zapisuje i nie łączy się z siecią.
+Prosty kalkulator ułatwiający rozliczanie hospitalizacji pacjentów pulmonologicznych zgodnie
+z aktualnym zarządzeniem Prezesa NFZ (46/2026/DSOZ ze zmianami 74/2026/DSOZ i 102/2026/DSOZ).
 
-Narzędzie pomocnicze. Rozstrzyga pełny tekst warunku z zał. 9 i grupowanie w systemie NFZ.
+Podajesz rozpoznania ICD-10, procedury ICD-9 i czas pobytu. Kalkulator pokazuje pasujące grupy JGP,
+ich wartość, spełnione i brakujące warunki oraz możliwe doliczenia.
+
+**Wersja online:** https://pneumolog.pl/jgp/
+
+- Działa w przeglądarce, także bez internetu: to jeden plik HTML.
+- Niczego nie wysyła. Nie wpisuj danych pozwalających zidentyfikować pacjenta, nie są potrzebne.
+- Pozwala też podejrzeć stawki z projektu zarządzenia z 16.12.2026, planowanego od 1.01.2027.
+
+To narzędzie pomocnicze. O rozliczeniu rozstrzyga pełny tekst zarządzenia i grupowanie w systemie NFZ.
 
 ## Budowa i testy
 
