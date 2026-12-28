@@ -17,6 +17,7 @@ Dane porównane z załącznikami zarządzenia 102/2026/DSOZ: 89 grup, 0 różnic
 - Testy przy każdej zmianie i wdrożenie na pneumolog.pl/jgp po publikacji wydania (GitHub Actions).
 
 ### Zmienione
+- Licencja AGPL-3.0-or-later. Usunięta nieużywana brama z kodem dostępu.
 - Repozytorium buduje wersję publiczną, tę samą, która jest na stronie.
 
 ## 1.31 — 25.12.2026

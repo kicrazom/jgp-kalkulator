@@ -39,7 +39,6 @@ python3 narzedzia/porownaj_nfz.py ZAL_1A.xlsx ZAL_9.xlsx   # różnice względem
 | `src/js/10_slownik.js` | słowniki i stany prawne |
 | `src/js/20_silnik.js` | ocena warunków i wycena; bez DOM i bez zmiennych globalnych |
 | `src/js/30_stan.js` … `70_doliczenia.js` | ekran, po jednym pliku na obszar |
-| `src/js/90_brama.js` | kod dostępu egzemplarzy imiennych; w wersji publicznej nieaktywny |
 | `src/szablon.html`, `src/styl.css` | strona i wygląd |
 
 Pliki JS są łączone w kolejności numerów w nazwach.
@@ -59,4 +58,10 @@ Zakład Fizjopatologii Oddychania, Uniwersytet Medyczny w Białymstoku
 
 ## Licencja
 
-Wszelkie prawa zastrzeżone; korzystanie za zgodą autorów. Licencja publiczna nie została jeszcze wybrana.
+Kod: [GNU AGPL 3.0 lub późniejsza](LICENSE) (AGPL-3.0-or-later). Możesz używać, kopiować i zmieniać kalkulator;
+udostępniając innym zmienioną wersję, także przez sieć, udostępnij jej kod na tej samej licencji.
+
+Licencja nie obejmuje:
+- treści załączników do zarządzeń Prezesa NFZ w `dane/katalog.json` (materiały urzędowe),
+- słowników w `dane/slownik_icd.json`: źródło HL7 Poland [pl-fhir-base](https://github.com/HL7-Poland/pl-fhir-base),
+  klasyfikacja ICD-10 © WHO.

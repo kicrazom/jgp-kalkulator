@@ -216,20 +216,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 }
 .filtry{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--ink-2)}
 .stopka{margin-top:34px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
-/* ---------- brama licencyjna i nota autorska ---------- */
-#brama{position:fixed;inset:0;z-index:100;background:var(--plane);display:flex;
-  align-items:center;justify-content:center;padding:20px}
-#brama.otwarta{display:none}
-.brama-karta{max-width:560px;width:100%;background:var(--surface);border:1px solid var(--line);
-  border-radius:14px;padding:30px 32px;box-shadow:0 18px 48px rgba(11,11,11,.10)}
-.brama-karta h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
-.brama-karta .sygn{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);
-  letter-spacing:.1em;margin-bottom:18px;display:block}
-.brama-karta p{font-size:13px;color:var(--ink-2);line-height:1.6;margin:0 0 14px}
-.brama-pole{display:flex;gap:9px;margin-top:18px}
-.brama-pole input{flex:1;font:600 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;
-  text-transform:uppercase;padding:11px 13px}
-.brama-blad{color:var(--crit);font-size:12.5px;margin-top:10px;min-height:17px;font-weight:550}
+/* ---------- nota autorska ---------- */
 .autorzy{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin:16px 0 0;
   padding-top:14px;border-top:1px solid var(--line)}
 .autorzy b{color:var(--ink);font-weight:600}
@@ -243,16 +230,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .nota-karta{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--line);
   border-radius:14px;padding:26px 28px;box-shadow:0 18px 48px rgba(0,0,0,.28)}
 .nota-karta h2{font-size:17px;margin:0 0 3px}
-.nota-qr{display:flex;gap:18px;align-items:center;margin-top:16px;padding-top:16px;
-  border-top:1px solid var(--line)}
-.nota-qr svg{width:96px;height:96px;flex-shrink:0;background:#fff;border-radius:8px;padding:6px}
-.nota-qr div{font-size:12px;color:var(--ink-2);line-height:1.55}
-.nota-qr a{color:var(--accent);overflow-wrap:anywhere}
 .licencja-stopka{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
-.licencja-stopka code{font:600 10.5px/1 ui-monospace,Menlo,monospace;color:var(--ink-2)}
+.licencja-stopka a{color:var(--accent)}
 
 @media print{
-  #brama,#nota{display:none!important}
+  #nota{display:none!important}
   .znak-wydruku{display:block!important;font-size:10px;color:#666;margin-bottom:8px}
   header,.steps,.nav,.btn,.filtry{display:none!important}
   .panel{display:block!important}
