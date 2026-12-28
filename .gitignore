@@ -1,0 +1,8 @@
+dist/
+__pycache__/
+*.pyc
+.idea/
+# Rejestr i egzemplarze zawierają kody dostępu — nigdy do repozytorium.
+rejestr_egzemplarzy.csv
+JGP_egzemplarze_*.zip
+JGP_kalkulator_IIOCHP*.html
